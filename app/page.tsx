@@ -101,7 +101,7 @@ export default function App() {
 
   const [geminiModel, setGeminiModel] = useState('gemini-1.5-flash'); 
   const [hfModel, setHfModel] = useState('mistralai/Mistral-7B-Instruct-v0.2');
-  const [groqModel, setGroqModel] = useState('meta-llama/llama-guard-4-12b'); 
+  const [groqModel, setGroqModel] = useState('llama-3.1-8b-instant'); 
 
   const [dailyCount, setDailyCount] = useState(0);
   const [limitReached, setLimitReached] = useState(false);
@@ -155,7 +155,7 @@ export default function App() {
       
       setGeminiModel(localStorage.getItem('anime_gemini_model') || 'gemini-1.5-flash');
       setHfModel(localStorage.getItem('anime_hf_model') || 'mistralai/Mistral-7B-Instruct-v0.2');
-      setGroqModel(localStorage.getItem('anime_groq_model') || 'meta-llama/llama-guard-4-12b');
+      setGroqModel(localStorage.getItem('anime_groq_model') || 'llama-3.1-8b-instant');
 
       const savedProvider = localStorage.getItem('anime_provider');
       if (savedProvider === 'gemini' || savedProvider === 'huggingface' || savedProvider === 'groq') {
@@ -1186,10 +1186,10 @@ export default function App() {
                       type="text" 
                       value={groqModel}
                       onChange={(e) => setGroqModel(e.target.value)}
-                      placeholder="meta-llama/llama-guard-4-12b"
+                      placeholder="llama-3.1-8b-instant"
                       className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-2 text-slate-900 dark:text-white focus:border-orange-500 focus:outline-none"
                     />
-                    <p className="text-xs text-slate-500 mt-1">Try: <code>meta-llama/llama-guard-4-12b</code> or <code>mixtral-8x7b-32768</code></p>
+                    <p className="text-xs text-slate-500 mt-1">Try: <code>llama-3.1-8b-instant</code> or <code>mixtral-8x7b-32768</code></p>
                   </div>
                 </div>
               )}
