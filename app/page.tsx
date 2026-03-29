@@ -101,7 +101,7 @@ export default function App() {
 
   const [geminiModel, setGeminiModel] = useState('gemini-1.5-flash'); 
   const [hfModel, setHfModel] = useState('mistralai/Mistral-7B-Instruct-v0.2');
-  const [groqModel, setGroqModel] = useState('llama3-8b-8192'); 
+  const [groqModel, setGroqModel] = useState('meta-llama/llama-guard-4-12b'); 
 
   const [dailyCount, setDailyCount] = useState(0);
   const [limitReached, setLimitReached] = useState(false);
@@ -155,7 +155,7 @@ export default function App() {
       
       setGeminiModel(localStorage.getItem('anime_gemini_model') || 'gemini-1.5-flash');
       setHfModel(localStorage.getItem('anime_hf_model') || 'mistralai/Mistral-7B-Instruct-v0.2');
-      setGroqModel(localStorage.getItem('anime_groq_model') || 'llama3-8b-8192');
+      setGroqModel(localStorage.getItem('anime_groq_model') || 'meta-llama/llama-guard-4-12b');
 
       const savedProvider = localStorage.getItem('anime_provider');
       if (savedProvider === 'gemini' || savedProvider === 'huggingface' || savedProvider === 'groq') {
@@ -1186,10 +1186,10 @@ export default function App() {
                       type="text" 
                       value={groqModel}
                       onChange={(e) => setGroqModel(e.target.value)}
-                      placeholder="llama3-8b-8192"
+                      placeholder="meta-llama/llama-guard-4-12b"
                       className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-2 text-slate-900 dark:text-white focus:border-orange-500 focus:outline-none"
                     />
-                    <p className="text-xs text-slate-500 mt-1">Try: <code>llama3-8b-8192</code> or <code>mixtral-8x7b-32768</code></p>
+                    <p className="text-xs text-slate-500 mt-1">Try: <code>meta-llama/llama-guard-4-12b</code> or <code>mixtral-8x7b-32768</code></p>
                   </div>
                 </div>
               )}
@@ -1213,83 +1213,69 @@ export default function App() {
         </div>
       )}
 
-      {/* Install / Share Modal (Custom PWA Alternative) */}
+
+{/* --- INSTALL / SHARE MODAL --- */}
       {showInstallModal && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl relative overflow-hidden">
-             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-violet-500 to-pink-500" />
-             
-             <div className="flex justify-between items-start mb-4">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                   <Download className="w-5 h-5 text-violet-500" /> Install App
-                </h3>
-                <button onClick={() => setShowInstallModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
-                  <X className="w-5 h-5" />
-                </button>
-             </div>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl relative">
+            
+            <button 
+              onClick={() => setShowInstallModal(false)} 
+              className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            
+            <div className="flex flex-col items-center text-center mb-6 mt-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-violet-500 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/20 mb-4">
+                <Sparkles className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Install App</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 px-2">
+                Add Otaku Verse to your home screen for the best full-screen mobile experience!
+              </p>
+            </div>
 
-             <div className="space-y-6">
-                
-                {/* 1. Copy Link Section */}
-                <div className="bg-slate-50 dark:bg-slate-950 rounded-xl p-3 border border-slate-200 dark:border-slate-800">
-                   <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1">
-                      <Share className="w-3 h-3" /> Share Link
-                   </div>
-                   <div className="flex gap-2">
-                      <input 
-                         readOnly 
-                         value={typeof window !== 'undefined' ? window.location.href : ''} 
-                         className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-600 dark:text-slate-300 truncate"
-                      />
-                      <button 
-                        onClick={handleCopyLink}
-                        className={`px-3 py-2 rounded-lg text-xs font-medium transition-all flex items-center gap-1 ${copied ? 'bg-green-500 text-white' : 'bg-violet-600 hover:bg-violet-700 text-white'}`}
-                      >
-                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                         {copied ? 'Copied!' : 'Copy'}
-                      </button>
-                   </div>
-                </div>
+            <div className="space-y-4 mb-6">
+              {/* iOS Instructions */}
+              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                <h4 className="font-semibold flex items-center gap-2 text-slate-800 dark:text-slate-200 mb-2">
+                  <Smartphone className="w-4 h-4 text-blue-500" /> iOS (Safari)
+                </h4>
+                <ol className="text-sm text-slate-600 dark:text-slate-400 space-y-2 text-left list-decimal list-inside">
+                  <li>Look at the <strong>bottom of your Safari browser</strong> and tap the <Share className="w-4 h-4 inline mx-1 text-slate-500" /> <strong>Share</strong> icon.</li>
+                  <li>Scroll down the Safari menu and tap <strong>Add to Home Screen</strong> <Plus className="w-4 h-4 inline mx-1 bg-slate-200 dark:bg-slate-700 rounded-sm" />.</li>
+                </ol>
+              </div>
 
-                {/* 2. Manual Install Instructions */}
-                <div>
-                   <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">How to add to Home Screen:</h4>
-                   
-                   <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                      
-                      {/* iOS Instructions */}
-                      <div className="flex gap-3">
-                         <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                            <Smartphone className="w-4 h-4 text-slate-500" />
-                         </div>
-                         <div>
-                            <span className="font-bold text-slate-900 dark:text-white block mb-0.5">iPhone / iPad (Safari)</span>
-                            Tap the <Share className="w-3 h-3 inline mx-1" /> <span className="font-medium">Share</span> button in the toolbar, then scroll down and tap <span className="font-medium">&quot;Add to Home Screen&quot;</span>.
-                         </div>
-                      </div>
+              {/* Android Instructions */}
+              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                <h4 className="font-semibold flex items-center gap-2 text-slate-800 dark:text-slate-200 mb-2">
+                  <Monitor className="w-4 h-4 text-green-500" /> Android (Chrome)
+                </h4>
+                <ol className="text-sm text-slate-600 dark:text-slate-400 space-y-2 text-left list-decimal list-inside">
+                  <li>Look at the <strong>top right of your Chrome browser</strong> and tap the <MoreVertical className="w-4 h-4 inline mx-1 text-slate-500" /> <strong>Menu</strong> icon.</li>
+                  <li>Tap <strong>Add to Home screen</strong> or <strong>Install App</strong> in the list.</li>
+                </ol>
+              </div>
+            </div>
 
-                      <div className="border-t border-slate-100 dark:border-slate-800/50" />
+            <button 
+              onClick={handleCopyLink}
+              className={`w-full py-3 rounded-xl font-medium transition flex items-center justify-center gap-2 ${
+                copied 
+                  ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800' 
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
+              {copied ? 'Link Copied!' : 'Copy App Link'}
+            </button>
 
-                      {/* Android Instructions */}
-                      <div className="flex gap-3">
-                         <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-                            <Monitor className="w-4 h-4 text-slate-500" />
-                         </div>
-                         <div>
-                            <span className="font-bold text-slate-900 dark:text-white block mb-0.5">Android (Chrome)</span>
-                            Tap the menu icon (three dots), then select <span className="font-medium">&quot;Add to Home Screen&quot;</span> or &quot;Install App&quot;.
-                         </div>
-                      </div>
-                   </div>
-                </div>
-
-                <div className="bg-violet-50 dark:bg-violet-900/10 p-3 rounded-lg text-xs text-violet-700 dark:text-violet-300 leading-relaxed">
-                   <strong>Why install?</strong> Adding to your home screen gives you a fullscreen, app-like experience with easier access to your chats!
-                </div>
-             </div>
           </div>
         </div>
       )}
+
 
     </div>
   );
